@@ -5,9 +5,9 @@
     </div>
     <p-chart
       type="pie"
+      class="w-full md:w-[30rem]"
       [data]="data1"
       [options]="options1"
-      class="w-full md:w-[30rem]"
     />
   </div>
   <div class="chart-card">
@@ -16,22 +16,32 @@
     </div>
     <p-chart
       type="pie"
+      class="w-full md:w-[30rem]"
       [data]="data"
       [options]="options"
-      class="w-full md:w-[30rem]"
     />
   </div>
 </div>
 
-
 <div class="buttons">
-    @if (isAdmin) {
-      <p-button icon="pi pi-plus" pTooltip="Add Product" (onClick)="showAddProductDialog()"></p-button>
-    }
-    <p-button icon="pi pi-arrow-down-left" pTooltip="Incoming" (onClick)="showIncomingDialog()"></p-button>
-    <p-button icon="pi pi-arrow-up-right" pTooltip="Outgoing" (onClick)="showOutgoingDialog()"></p-button>
+  @if (isAdmin) {
+  <p-button
+    icon="pi pi-plus"
+    pTooltip="Add Product"
+    (onClick)="showAddProductDialog()"
+  ></p-button>
+  }
+  <p-button
+    icon="pi pi-arrow-down-left"
+    pTooltip="Incoming"
+    (onClick)="showIncomingDialog()"
+  ></p-button>
+  <p-button
+    icon="pi pi-arrow-up-right"
+    pTooltip="Outgoing"
+    (onClick)="showOutgoingDialog()"
+  ></p-button>
 </div>
-
 
 <div class="product-table">
   <p-table
@@ -68,28 +78,32 @@
 <p-dialog
   header="Add Product"
   [modal]="true"
-  [(visible)]="addProductDialog"
   [style]="{ width: '25rem' }"
   (onHide)="hideAddProductDialog(addProductForm)"
+  [(visible)]="addProductDialog"
 >
   <span class="p-text-secondary block mb-8">Product Information</span>
 
-  <form #addProductForm="ngForm" (ngSubmit)="onAddProduct(addProductForm)" novalidate>
+  <form
+  novalidate
+  #addProductForm="ngForm"
+    (ngSubmit)="onAddProduct(addProductForm)"
+  >
     <div class="entry">
       <label for="productname">Name <span class="star">*</span></label>
       <input
         pInputText
         id="productname"
         name="name"
-        [(ngModel)]="newProduct.name"
         required
-        #name="ngModel"
         autocomplete="off"
+        #name="ngModel"
+        [(ngModel)]="newProduct.name"
       />
       @if (name.invalid && (name.dirty || name.touched)) {
-        <div class="error">
-          <small *ngIf="name.errors?.['required']">Name is required.</small>
-        </div>
+      <div class="error">
+        <small *ngIf="name.errors?.['required']">Name is required.</small>
+      </div>
       }
     </div>
 
@@ -100,21 +114,20 @@
         id="price"
         name="price"
         type="number"
-        [(ngModel)]="newProduct.price"
         required
         min="1"
-        #price="ngModel"
         autocomplete="off"
+        #price="ngModel"
+        [(ngModel)]="newProduct.price"
       />
       @if (price.invalid && (price.dirty || price.touched)) {
-        <div class="error">
-          @if (price.errors?.['required']) {
-            <small>Price is required.</small>
-          }
-          @if (price.errors?.['min']) {
-            <small>Price must be greater than zero.</small>
-          }
-        </div>
+      <div class="error">
+        @if (price.errors?.['required']) {
+        <small>Price is required.</small>
+        } @if (price.errors?.['min']) {
+        <small>Price must be greater than zero.</small>
+        }
+      </div>
       }
     </div>
 
@@ -125,21 +138,20 @@
         id="quantity"
         name="quantity"
         type="number"
-        [(ngModel)]="newProduct.quantity"
         required
         min="1"
-        #quantity="ngModel"
         autocomplete="off"
+        #quantity="ngModel"
+        [(ngModel)]="newProduct.quantity"
       />
       @if (quantity.invalid && (quantity.dirty || quantity.touched)) {
-        <div class="error">
-          @if (quantity.errors?.['required']) {
-            <small>Quantity is required.</small>
-          }
-          @if (quantity.errors?.['min']) {
-            <small>Quantity must be greater than zero.</small>
-          }
-        </div>
+      <div class="error">
+        @if (quantity.errors?.['required']) {
+        <small>Quantity is required.</small>
+        } @if (quantity.errors?.['min']) {
+        <small>Quantity must be greater than zero.</small>
+        }
+      </div>
       }
     </div>
 
@@ -148,17 +160,17 @@
       <select
         id="category"
         name="category"
-        [(ngModel)]="newProduct.category"
         required
         #category="ngModel"
+        [(ngModel)]="newProduct.category"
       >
         <option value="" disabled selected>Select Category</option>
         <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
       </select>
       @if (category.invalid && (category.dirty || category.touched)) {
-        <div class="error">
-          <small>Category is required.</small>
-        </div>
+      <div class="error">
+        <small>Category is required.</small>
+      </div>
       }
     </div>
 
@@ -166,13 +178,13 @@
       <p-button
         label="Cancel"
         severity="secondary"
-        (click)="hideAddProductDialog(addProductForm)"
         type="button"
+        (click)="hideAddProductDialog(addProductForm)"
       ></p-button>
       <p-button
         label="Add"
-        [disabled]="addProductForm.invalid"
         type="submit"
+        [disabled]="addProductForm.invalid"
       ></p-button>
     </div>
   </form>
@@ -181,54 +193,59 @@
 <p-dialog
   header="Incoming Stock"
   [modal]="true"
-  [(visible)]="incomingDialog"
   [style]="{ width: '28rem' }"
   (onHide)="hideIncomingDialog(incomingForm)"
+  [(visible)]="incomingDialog"
 >
   <form
+  novalidate
     #incomingForm="ngForm"
     (ngSubmit)="onIncomingProduct(incomingForm)"
-    novalidate
     class="incoming-form"
   >
-    <span class="p-text-secondary block mb-3">Select Product and Enter Quantity</span>
+    <span class="p-text-secondary block mb-3"
+      >Select Product and Enter Quantity</span
+    >
 
     <div class="form-group">
       <label for="productName">Product Name <span class="star">*</span></label>
       <p-autoComplete
         inputId="productName"
-        [(ngModel)]="selectedProduct"
         name="productName"
+        field="name"
+        required
         [suggestions]="filteredProducts"
-        (completeMethod)="filterProducts($event)"
+        #productSelection="ngModel"
         [dropdown]="true"
         [forceSelection]="true"
-        field="name"
-        #productSelection="ngModel"
-        required
+        (completeMethod)="filterProducts($event)"
+        [(ngModel)]="selectedProduct"
       ></p-autoComplete>
 
       @if (productSelection.touched && !selectedProduct) {
-        <small class="error">Please select a product.</small>
+      <small class="error">Please select a product.</small>
       }
     </div>
 
     <div class="form-group">
-      <label for="incomingQuantity">Incoming Quantity (Kg) <span class="star">*</span></label>
+      <label for="incomingQuantity"
+        >Incoming Quantity (Kg) <span class="star">*</span></label
+      >
       <input
         pInputText
         id="incomingQuantity"
         type="number"
         name="incomingQuantity"
-        [(ngModel)]="incomingQuantity"
         min="1"
         required
         #incomingQty="ngModel"
+        [(ngModel)]="incomingQuantity"
       />
-      @if (incomingQty.touched && incomingQty.dirty && (!incomingQuantity || incomingQuantity <= 0)) {
-        <small class="error">Quantity must be greater than zero.</small>
+      @if (incomingQty.touched && incomingQty.dirty && (!incomingQuantity ||
+      incomingQuantity <= 0)) {
+      <small class="error">Quantity must be greater than zero.</small>
       }@else if (incomingQty.touched && !incomingQty.dirty) {
-        <small class="error">Quantity is required.</small>
+      <small class="error">Quantity is required.</small>
       }
     </div>
 
@@ -236,70 +253,74 @@
       <p-button
         label="Cancel"
         severity="secondary"
-        (click)="hideIncomingDialog(incomingForm)"
         type="button"
+        (click)="hideIncomingDialog(incomingForm)"
       ></p-button>
       <p-button
         label="Ok"
-        [disabled]="incomingForm.invalid"
         type="submit"
+        [disabled]="incomingForm.invalid"
       ></p-button>
     </div>
   </form>
 </p-dialog>
 
-
 <p-dialog
   header="Outgoing Stock"
   [modal]="true"
-  [(visible)]="outgoingDialog"
   [style]="{ width: '28rem' }"
   (onHide)="hideOutgoingDialog(outgoingForm)"
+  [(visible)]="outgoingDialog"
 >
   <form
+  novalidate
+  class="incoming-form"
     #outgoingForm="ngForm"
     (ngSubmit)="onOutgoingProduct(outgoingForm)"
-    novalidate
-    class="incoming-form"
   >
-    <span class="p-text-secondary block mb-3">Select Product and Enter Quantity</span>
+    <span class="p-text-secondary block mb-3"
+      >Select Product and Enter Quantity</span
+    >
 
     <div class="form-group">
       <label for="productName">Product Name <span class="star">*</span></label>
       <p-autoComplete
         inputId="productName"
-        [(ngModel)]="selectedProduct"
         name="productName"
+        field="name"
+        required
+        #productSelection="ngModel"
         [suggestions]="filteredProducts"
-        (completeMethod)="filterProducts($event)"
         [dropdown]="true"
         [forceSelection]="true"
-        field="name"
-        #productSelection="ngModel"
-        required
+        (completeMethod)="filterProducts($event)"
+        [(ngModel)]="selectedProduct"
       ></p-autoComplete>
 
       @if (productSelection.touched && !selectedProduct) {
-        <small class="error">Please select a product.</small>
+      <small class="error">Please select a product.</small>
       }
     </div>
 
     <div class="form-group">
-      <label for="incomingQuantity">Outgoing Quantity (Kg) <span class="star">*</span></label>
+      <label for="incomingQuantity"
+        >Outgoing Quantity (Kg) <span class="star">*</span></label
+      >
       <input
         pInputText
         id="incomingQuantity"
         type="number"
         name="incomingQuantity"
-        [(ngModel)]="outgoingQuantity"
         min="1"
         required
         #incomingQty="ngModel"
+        [(ngModel)]="outgoingQuantity"
       />
-      @if (incomingQty.touched && incomingQty.dirty && (!incomingQuantity || incomingQuantity <= 0)) {
-        <small class="error">Quantity must be greater than zero.</small>
+      @if (incomingQty.touched && incomingQty.dirty && (!incomingQuantity ||
+      incomingQuantity <= 0)) {
+      <small class="error">Quantity must be greater than zero.</small>
       }@else if (incomingQty.touched && !incomingQty.dirty) {
-        <small class="error">Quantity is required.</small>
+      <small class="error">Quantity is required.</small>
       }
     </div>
 
@@ -307,13 +328,13 @@
       <p-button
         label="Cancel"
         severity="secondary"
-        (click)="hideOutgoingDialog(outgoingForm)"
         type="button"
+        (click)="hideOutgoingDialog(outgoingForm)"
       ></p-button>
       <p-button
         label="Ok"
-        [disabled]="outgoingForm.invalid"
         type="submit"
+        [disabled]="outgoingForm.invalid"
       ></p-button>
     </div>
   </form>

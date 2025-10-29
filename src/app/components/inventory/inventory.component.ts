@@ -7,15 +7,17 @@ import {
   signal,
   WritableSignal,
 } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
+
 import { ChartModule } from 'primeng/chart';
 import { TableModule } from 'primeng/table';
-import { Product } from '../../models/product.model';
 import { Button } from 'primeng/button';
 import { Tooltip } from 'primeng/tooltip';
 import { Dialog } from 'primeng/dialog';
-import { FormsModule, NgForm } from '@angular/forms';
-import { AuthService } from '../../services/auth.service';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
+
+import { Product } from '../../models/product.model';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-inventory',
@@ -188,12 +190,12 @@ export class InventoryComponent {
 
   constructor(private cd: ChangeDetectorRef, private auth: AuthService) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.initChart();
     if (this.auth.isAdmin()) this.isAdmin = true;
   }
 
-  initChart() {
+  initChart(): void {
     if (isPlatformBrowser(this.platformId)) {
       const documentStyle = getComputedStyle(document.documentElement);
       const textColor = documentStyle.getPropertyValue('--text-color');
@@ -291,7 +293,7 @@ export class InventoryComponent {
     form.reset();
   }
 
-  onAddProduct(form: NgForm) {
+  onAddProduct(form: NgForm): void {
     if (form.valid) {
       const formValue = form.value;
       this.productToAdd.id = crypto.randomUUID();
@@ -321,14 +323,14 @@ export class InventoryComponent {
     }
   }
 
-  filterProducts(event: AutoCompleteCompleteEvent) {
+  filterProducts(event: AutoCompleteCompleteEvent): void {
     const query = event.query.toLowerCase();
     this.filteredProducts = this.inventoryItems.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
   }
 
-  onIncomingProduct(form: NgForm) {
+  onIncomingProduct(form: NgForm): void {
     if (form.valid && this.selectedProduct && this.incomingQuantity! > 0) {
       const addedQuantity = this.incomingQuantity!;
 
@@ -358,7 +360,7 @@ export class InventoryComponent {
     }
   }
 
-  onOutgoingProduct(form: NgForm) {
+  onOutgoingProduct(form: NgForm): void {
     if (form.valid && this.selectedProduct && this.outgoingQuantity! > 0) {
       const addedQuantity = this.outgoingQuantity!;
       this.incomingDataSignal.update((current) => current - addedQuantity);

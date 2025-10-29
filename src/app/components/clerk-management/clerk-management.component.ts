@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
-import { User } from '../../models/user.model';
+
 import { TableModule } from 'primeng/table';
-import { Button } from "primeng/button";
-import { Tooltip } from "primeng/tooltip";
+import { Button } from 'primeng/button';
+import { Tooltip } from 'primeng/tooltip';
+
+import { User } from '../../models/user.model';
 
 @Component({
   selector: 'app-clerk-management',

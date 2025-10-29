@@ -38,34 +38,36 @@ export class AuthService {
   constructor(private router: Router) {}
 
   login(email: string, password: string): boolean {
-    const foundUser = this.users.find(u => u.email === email && u.password === password);
-    if(foundUser){
-        this.currentUser = foundUser;
-        localStorage.setItem('user', JSON.stringify(foundUser));
-        return true;
+    const foundUser = this.users.find(
+      (u) => u.email === email && u.password === password
+    );
+    if (foundUser) {
+      this.currentUser = foundUser;
+      localStorage.setItem('user', JSON.stringify(foundUser));
+      return true;
     }
     return false;
   }
 
-  logout(){
+  logout(): void {
     this.currentUser = null;
     localStorage.removeItem('user');
-    this.router.navigate(['/login'])
+    this.router.navigate(['/login']);
   }
 
   getCurrentUser(): User | null {
-    if(!this.currentUser){
-        const user = localStorage.getItem('user');
-        this.currentUser = user ? JSON.parse(user) : null;
+    if (!this.currentUser) {
+      const user = localStorage.getItem('user');
+      this.currentUser = user ? JSON.parse(user) : null;
     }
     return this.currentUser;
   }
 
-  isLoggedIn(): boolean{
+  isLoggedIn(): boolean {
     return !!this.getCurrentUser();
   }
 
-  isAdmin(): boolean{
+  isAdmin(): boolean {
     const user = this.getCurrentUser();
     return user ? user.role === 'admin' : false;
   }

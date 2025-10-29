@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
+
 import { Menubar } from 'primeng/menubar';
 import { AvatarModule } from 'primeng/avatar';
 import { Menu } from 'primeng/menu';
 import { MenuItem } from 'primeng/api';
-import { Router, RouterOutlet } from '@angular/router';
+
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -42,7 +44,7 @@ export class LayoutComponent implements OnInit {
     }
   }
 
-  onLogout() {
+  onLogout(): void {
     this.auth.logout();
   }
 }

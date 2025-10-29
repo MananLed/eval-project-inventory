@@ -10,23 +10,23 @@
   padding: 1rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
-  
-.chart-card{
+
+.chart-card {
   width: 400px;
   height: 400px;
   margin-left: 200px;
 }
 
-.chart-container{
+.chart-container {
   display: flex;
   flex-direction: row;
 }
 
-.title{
+.title {
   justify-self: center;
 }
 
-.alert{
+.alert {
   height: 100px;
   width: 400px;
   border: 2px solid red;
@@ -40,11 +40,11 @@
   align-items: center;
 }
 
-.alert:hover{
+.alert:hover {
   cursor: pointer;
 }
 
-.item-info{
+.item-info {
   display: flex;
   gap: 120px;
 }
@@ -64,8 +64,20 @@
 }
 
 @keyframes fadeInOut {
-  0% { opacity: 0; transform: translateY(-10px); }
-  10% { opacity: 1; transform: translateY(0); }
-  90% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-10px); }
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
