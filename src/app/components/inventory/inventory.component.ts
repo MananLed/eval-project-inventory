@@ -37,7 +37,6 @@ import { AuthService } from '../../services/auth.service';
 export class InventoryComponent {
   data = {};
   options = {};
-
   data1 = {};
   options1 = {};
 
@@ -49,6 +48,7 @@ export class InventoryComponent {
   selectedProduct: Product | null = null;
   incomingQuantity: number | null = null;
   outgoingQuantity: number | null = null;
+
   filteredProducts: Product[] = [];
 
   newProduct = { id: '', name: '', price: null, quantity: null, category: '' };

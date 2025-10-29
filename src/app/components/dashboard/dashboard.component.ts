@@ -23,7 +23,6 @@ import { Product } from '../../models/product.model';
 export class DashboardComponent {
   data = {};
   options = {};
-
   data1 = {};
   options1 = {};
 
@@ -138,8 +137,8 @@ export class DashboardComponent {
       category: 'Others',
     },
   ];
-
   lowInventoryItems: Product[] = [];
+
 
   isLow: WritableSignal<boolean> = signal(false);
   warningMessage: WritableSignal<string | null> = signal(null);
