@@ -18,6 +18,7 @@ import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 
 import { Product } from '../../models/product.model';
 import { AuthService } from '../../services/auth.service';
+import { Constants } from '../../shared/constants';
 
 @Component({
   selector: 'app-inventory',
@@ -40,6 +41,8 @@ export class InventoryComponent {
   data1 = {};
   options1 = {};
 
+  readonly constants = Constants;
+
   addProductDialog: boolean = false;
   incomingDialog: boolean = false;
   outgoingDialog: boolean = false;
@@ -61,7 +64,7 @@ export class InventoryComponent {
     category: '',
   };
 
-  categories: string[] = ['Vegetable', 'Fruits', 'Others'];
+  categories: string[] = [this.constants.Vegetable, this.constants.Fruits, this.constants.Others];
 
   inventoryItems: Product[] = [
     {
@@ -170,6 +173,7 @@ export class InventoryComponent {
       category: 'Others',
     },
   ];
+  
 
   platformId = inject(PLATFORM_ID);
 
@@ -187,6 +191,7 @@ export class InventoryComponent {
   fruitInventorySignal: WritableSignal<number> = signal(this.fruitInventory);
   otherInventorySignal: WritableSignal<number> = signal(this.otherInventory);
   inventoryItemSignal: WritableSignal<Product[]> = signal(this.inventoryItems);
+
 
   constructor(private cd: ChangeDetectorRef, private auth: AuthService) {}
 
@@ -305,11 +310,11 @@ export class InventoryComponent {
       this.incomingDataSignal.update(
         (value) => value + this.productToAdd.quantity
       );
-      if (this.productToAdd.category === 'Vegetable') {
+      if (this.productToAdd.category === this.constants.Vegetable) {
         this.vegetableInventorySignal.update(
           (value) => value + this.productToAdd.quantity
         );
-      } else if (this.productToAdd.category === 'Fruit') {
+      } else if (this.productToAdd.category === this.constants.Fruits) {
         this.fruitInventorySignal.update(
           (value) => value + this.productToAdd.quantity
         );
@@ -345,13 +350,13 @@ export class InventoryComponent {
       );
 
       switch (this.selectedProduct.category) {
-        case 'Vegetable':
+        case this.constants.Vegetable:
           this.vegetableInventorySignal.update((v) => v + addedQuantity);
           break;
-        case 'Fruit':
+        case this.constants.Fruits:
           this.fruitInventorySignal.update((f) => f + addedQuantity);
           break;
-        case 'Others':
+        case this.constants.Others:
           this.otherInventorySignal.update((o) => o + addedQuantity);
           break;
       }
@@ -374,13 +379,13 @@ export class InventoryComponent {
       );
 
       switch (this.selectedProduct.category) {
-        case 'Vegetable':
+        case this.constants.Vegetable:
           this.vegetableInventorySignal.update((v) => v - addedQuantity);
           break;
-        case 'Fruit':
+        case this.constants.Fruits:
           this.fruitInventorySignal.update((f) => f - addedQuantity);
           break;
-        case 'Others':
+        case this.constants.Others:
           this.otherInventorySignal.update((o) => o - addedQuantity);
           break;
       }

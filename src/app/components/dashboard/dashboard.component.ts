@@ -13,6 +13,7 @@ import { Avatar } from 'primeng/avatar';
 import { Dialog } from 'primeng/dialog';
 
 import { Product } from '../../models/product.model';
+import { Constants } from '../../shared/constants';
 
 @Component({
   selector: 'app-dashboard',
@@ -143,6 +144,8 @@ export class DashboardComponent {
   isLow: WritableSignal<boolean> = signal(false);
   warningMessage: WritableSignal<string | null> = signal(null);
 
+  readonly constants = Constants;
+
   constructor(private cd: ChangeDetectorRef) {}
 
   ngOnInit(): void {
@@ -159,7 +162,7 @@ export class DashboardComponent {
 
   showWarn(): void {
     this.warningMessage.set(
-      'Low stock alert! Some items have less than 50 quantity.'
+      this.constants.lowStockAlert
     );
     setTimeout(() => {
       this.warningMessage.set(null);
@@ -173,7 +176,7 @@ export class DashboardComponent {
   hideLowStockDialog(): void {
     this.visible = false;
   }
-
+  //Took this component from https://primeng.org/chart
   initChart(): void {
     if (isPlatformBrowser(this.platformId)) {
       const documentStyle = getComputedStyle(document.documentElement);
